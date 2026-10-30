@@ -1,23 +1,27 @@
-import { students, Student } from "./students";
-import {StudentCard} from "./StudentCard";
+import type { Student } from "@/data/students";
+import StudentCard from "./StudentCard";
 
-const StudentList = (list: Student[]) => {
-    const {sItems, setSItems} = useState(students);
-    const remover: (id: number) => void = (id) => {
-        setSItems(() => sItems.filter((student: Student) => student.id === id));
-    }
-    <FlatList 
-    data={sItems}
-    keyExtractor={(item: Student) => item.id}
-    renderItem={(item: Student) => {
-        return (
-            <StudentCard 
-            student={item}
-            handleRemove={remover}
-            />
-        )
-    }}
-    />
-
-    return ("somthing");
+interface slProps {
+    students: Student[];
+    onRemove: (id: number) => void;
 }
+
+const StudentList = ({students, onRemove}: slProps) => {
+    if (students.length === 0) {
+        return (
+            <p className="bg-white p-6 rounded-2xl border border-slate-200 text-slate-600 text-center">
+                No students to show
+            </p>
+        );
+    }
+
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {students.map((student) => (
+                <StudentCard key={student.id} student={student} onRemove={onRemove} />
+            ))}
+        </div>
+    )
+};
+
+export default StudentList;

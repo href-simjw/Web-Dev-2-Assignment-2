@@ -1,3 +1,14 @@
+/*
+ * File: app/layout.tsx
+ * Author: Jon Ibarlin
+ * Date: October 29, 2026
+ * Description: This is the root layout that wraps every page in the app.
+ * Its input is the children prop, which is whatever page is currently being shown.
+ * It loads the global Tailwind styles and sets the page title for the browser tab.
+ * It places the Navbar above and the Footer below the page content.
+ * The output is the full HTML document: Navbar, then the page, then Footer.
+ */
+
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";

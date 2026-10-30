@@ -1,50 +1,60 @@
-import { Student } from "./students"
-import {Text, Image, StyleSheet} from "React";
+import type {Student} from "@/data/students";
+import {useState} from "react";
 
-type scProp = {
-    student: Student, 
-    handleRemove: (id: any) => void,
+interface scProps {
+    student: Student;
+    onRemove: (id: number) => void;
 }
 
-export const StudentCard = ({student, handleRemove}: scProp) => {
-    const {btntxt, setBtntxt} = useState('Show details');
-    const handleDetail = () => {
-        setBtntxt(btntxt == 'Hide details' ? 'Show details' : btntxt);
-        setDetail(detail === null ? (<Detail avg={student.average}/>) : null); // or updater? 
-        return;
-    }
-    
-    const {detail, setDetail} = useState(null);
+const StudentCard = ({student, onRemove}: scProps) => {
+    const [showDetails, setShow] = useState(false);
 
+    const isHR = student.average >= 80;
 
     return (
-        <div>fack you
+        <section>
             <div>
-                <h2>{student.firstName + ' ' + student.lastName}</h2>
-                <p>{student.grade}</p>
-                {detail}
-                <button onclick={handleDetail}>{btntxt}</button>
-                <button onclick={handleRemove(student.id)}>Remove</button>
+                <h3 className='text-lg font-bold text-slate-900'>
+                    {student.firstName} {student.lastName}
+                </h3>
+                <p className="text-sm text-slate-600">Grade {student.grade}</p>
             </div>
-        </div>
+
+            {showDetails && (
+                <div className="flex items-center gap-3 text-sm">
+                    <span className="font-semibold text-slate-900">
+                        Average: {student.average}%
+                    </span>
+
+                    {isHR && (
+                        <img src="https://png.pngtree.com/png-vector/20220724/ourmid/pngtree-honor-badge-icon-seal-honor-symbol-vector-png-image_38125436.png" 
+                            alt="Honour Roll" 
+                            style={{
+                                width: 30,
+                                height: 30,
+                            }}
+                            />
+                    )}
+                </div>
+            )}
+
+            <div>
+                <button
+                    onClick={() => setShow((previous) => !previous)}
+                    className="bg-blue-600 text-white text-sm font-semibold px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors ml-1"
+                >
+                    {showDetails ? "Hide Details" : "Show details"}
+                </button>
+
+                <button
+                    onClick={() => onRemove(student.id)}
+                    className="bg-white text-red-600 border border-red-200 text-sm font-semibold px-3 py-2 rounded-lg hover:bg-red-50 transition-colors"
+                >
+                    Remove
+                </button>
+            </div>
+        </section>
     );
 };
 
-const Detail = ({avg}) => {
-    const badge = avg > 80 ? (<Image source={{uri: "https://png.pngtree.com/png-vector/20220724/ourmid/pngtree-honor-badge-icon-seal-honor-symbol-vector-png-image_38125436.png"}} style={StyleSheet.badge} />) : "";
-    return (
-        <div  style={styles.detail}>
-            <span>{avg}</span>
-            {badge}
-        </div>
-    )
-};
-
-
-
-const styles = StyleSheet.create({
-    badge: {
-        height: 30, 
-        width: 30,
-    }
-})
+export default StudentCard;
