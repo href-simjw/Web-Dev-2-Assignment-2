@@ -8,6 +8,7 @@ import type {Student} from '@/data/students';
 import StatsPanel from './StatsPanel';
 import StudentList from './StudentList';
 import AddStudent from './AddStudent';
+import SearchBox from './SearchBox';
 // dont forget to import add student and search box
 
 const StudentPortal = () => {
@@ -47,6 +48,7 @@ const StudentPortal = () => {
                     </button>
                 </div>
                 {/* search box here */}
+                <SearchBox value={searchText} onChange={setSearchText} />
                 <StudentList students={visibleStudents} onRemove={handleRemove} />
             </section>
 
